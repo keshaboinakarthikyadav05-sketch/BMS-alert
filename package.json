@@ -1,37 +1,28 @@
 {
-  "name": "firstshow-movie-alerts",
-  "version": "1.0.0",
+  "name": "firstshow-monorepo",
+  "version": "2.0.0",
   "private": true,
-  "description": "Mobile-first PWA for movie booking alerts in India (BookMyShow & District — Demo Mode)",
-  "type": "module",
+  "description": "FirstShow movie booking alerts monorepo (React/Vite frontend, Express API + worker, PocketBase, shared types)",
+  "workspaces": [
+    "packages/*",
+    "frontend",
+    "backend"
+  ],
   "scripts": {
-    "dev": "concurrently -n API,WEB -c cyan,magenta \"npm run dev:server\" \"npm run dev:client\"",
-    "dev:server": "tsx watch server/index.ts",
-    "dev:client": "vite",
-    "build": "npm run build:client && npm run build:server",
-    "build:client": "vite build",
-    "build:server": "tsc -p tsconfig.server.json",
-    "start": "node dist-server/server/index.js",
-    "test": "node --import tsx --test tests/*.test.ts",
-    "lint": "tsc --noEmit"
-  },
-  "dependencies": {
-    "express": "^5.1.0",
-    "lucide-react": "^0.511.0",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "dev": "concurrently -n API,WORKER,WEB -c cyan,yellow,magenta \"npm run dev:api\" \"npm run dev:worker\" \"npm run dev:frontend\"",
+    "dev:api": "npm run dev --workspace=@firstshow/backend",
+    "dev:worker": "npm run dev:worker --workspace=@firstshow/backend",
+    "dev:frontend": "npm run dev --workspace=@firstshow/frontend",
+    "build": "npm run build --workspace=@firstshow/shared && npm run build --workspace=@firstshow/backend && npm run build --workspace=@firstshow/frontend",
+    "build:shared": "npm run build --workspace=@firstshow/shared",
+    "build:backend": "npm run build --workspace=@firstshow/shared && npm run build --workspace=@firstshow/backend",
+    "build:frontend": "npm run build --workspace=@firstshow/frontend",
+    "start:api": "npm run start --workspace=@firstshow/backend",
+    "start:worker": "npm run start:worker --workspace=@firstshow/backend",
+    "test": "npm test --workspace=@firstshow/backend",
+    "lint": "npm run lint --workspace=@firstshow/shared && npm run lint --workspace=@firstshow/backend && npm run lint --workspace=@firstshow/frontend"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.1.8",
-    "@types/express": "^5.0.2",
-    "@types/node": "^22.15.21",
-    "@types/react": "^19.1.4",
-    "@types/react-dom": "^19.1.4",
-    "@vitejs/plugin-react": "^4.4.1",
-    "concurrently": "^9.1.2",
-    "tailwindcss": "^4.1.8",
-    "tsx": "^4.19.4",
-    "typescript": "^5.8.3",
-    "vite": "^6.3.5"
+    "concurrently": "^9.1.2"
   }
 }
