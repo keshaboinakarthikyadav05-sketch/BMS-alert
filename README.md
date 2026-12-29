@@ -1,5 +1,11 @@
 # FirstShow — Movie Booking Alerts Monorepo
 
+[![TypeScript](https://img.shields.io/badge/TypeScript-Monorepo-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![React](https://img.shields.io/badge/React-Vite_PWA-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
+[![Express](https://img.shields.io/badge/Express-REST_API-000000?style=flat-square&logo=express&logoColor=white)](https://expressjs.com/)
+[![PocketBase](https://img.shields.io/badge/PocketBase-v0.40.6-B8DBE4?style=flat-square)](https://pocketbase.io/)
+[![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED?style=flat-square&logo=docker&logoColor=white)](https://www.docker.com/)
+
 FirstShow is a mobile-first web application and installable Progressive Web App (PWA) for moviegoers in India to configure booking alerts and receive deduplicated notifications when **authorized** BookMyShow or District partner APIs confirm matching bookable showtimes.
 
 > **Important Honesty & Compliance Policy:** FirstShow never scrapes BookMyShow or District, never reverse-engineers private endpoints, never bypasses CAPTCHAs or access controls, never stores ticketing passwords or payment details, and never automates seat selection or checkout. Until authorized partner API credentials and endpoint paths are configured on the server, both providers remain marked **Not connected**. Seat selection and payment always happen directly on BookMyShow or District.
@@ -297,3 +303,17 @@ The following integrations are modularized and honestly report **Not connected**
 3. **Transactional Email Delivery** (`EMAIL_PROVIDER_API_KEY` for Resend + `EMAIL_FROM_ADDRESS`) — in-app notifications still record normally; emails are only sent when configured.
 4. **Server Web Push (VAPID)** (`PUSH_VAPID_PUBLIC_KEY`, `PUSH_VAPID_PRIVATE_KEY`, `PUSH_VAPID_SUBJECT`) — browser `Notification` previews work when permitted while the app is open; background push requires VAPID subscription storage.
 5. **Telegram Bot Delivery** — marked as a future integration in the UI.
+
+---
+
+## Future Improvements
+
+- Add GitHub Actions CI running `npm run lint`, `npm run build`, and `npm test` on every PR.
+- Add persistent Web Push (VAPID) subscription storage for background browser alerts.
+- Connect authorized BookMyShow / District partner APIs and Resend email delivery once credentials are provisioned.
+
+---
+
+## Author
+
+**Keshaboina Karthik** — [GitHub](https://github.com/keshaboinakarthikyadav05-sketch) · [LinkedIn](https://www.linkedin.com/in/keshaboina-karthik-yadav-200510o)
